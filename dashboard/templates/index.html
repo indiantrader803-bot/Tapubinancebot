@@ -1541,15 +1541,15 @@ body::before {
   <div class="balance-card">
     <div class="balance-left">
       <div class="balance-label" id="balance-platform-label">BINANCE BALANCE</div>
-      <div class="balance-amount" id="balance-val">$10.54</div>
-      <div class="balance-inr-text" id="balance-inr-val">₹45.95 INR</div>
+      <div class="balance-amount" id="balance-val">$0.00</div>
+      <div class="balance-inr-text" id="balance-inr-val">₹0.00 INR</div>
       
       <!-- Prominent Daily Profit Display Below Balance -->
       <div class="daily-profit-pill-row">
         <span class="daily-profit-label">DAILY P&L:</span>
         <div class="daily-profit-badge" id="daily-profit-badge">
           <span id="daily-profit-icon">▲</span>
-          <span id="daily-profit-text">+$7.54 (+258.3%)</span>
+          <span id="daily-profit-text">+$0.000 (+0.0%)</span>
         </div>
       </div>
 
@@ -2094,7 +2094,7 @@ async function fetchLiveStatus() {
         localStorage.setItem(baseKey, String(liveEquity));
         localStorage.setItem(dateKey, istDate);
       } else {
-        savedOpenEquity = (currentSelectedExchange === 'binance' ? 0.29 : 0.55);
+        savedOpenEquity = 0.0;
       }
     }
 
@@ -2143,7 +2143,7 @@ async function fetchLiveStatus() {
         profitBadge.className = 'daily-profit-badge negative';
         if (profitIcon) profitIcon.textContent = '▼';
       }
-      profitText.textContent = `${sign}$${Math.abs(netProfit).toFixed(3)} (${sign}${Math.abs(profitPct)}%) · ${sign}₹${(Math.abs(netProfit) * USD_INR_RATE).toFixed(2)}`;
+      profitText.textContent = `${sign}$${Math.abs(netProfit).toFixed(3)} (${sign}${Math.abs(Number(profitPct)).toFixed(1)}%) · ${sign}₹${(Math.abs(netProfit) * USD_INR_RATE).toFixed(2)}`;
     }
 
     const openMargin = Math.max(0, liveEquity - availCash).toFixed(2);
