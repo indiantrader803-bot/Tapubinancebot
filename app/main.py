@@ -330,9 +330,9 @@ async def dashboard(request: Request):
 
     status = orchestrator.get_status() if orchestrator else {}
     return templates.TemplateResponse(
-        "index.html",
-        {
-            "request": request,
+        request=request,
+        name="index.html",
+        context={
             "status": status,
             "username": current_user
         }

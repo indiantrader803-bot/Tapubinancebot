@@ -842,9 +842,9 @@ class MasterOrchestrator:
                         "open_positions_count": len(b_positions)
                     }
 
-        # Merge Delta and Binance open positions into base_status["open_positions"] for the UI
+        # Merge Binance open positions into base_status["open_positions"] for the UI
         merged_positions = []
-        for ex_key in ("delta", "binance"):
+        for ex_key in ("binance",):
             ex_pos = exchanges_data.get(ex_key, {}).get("open_positions", [])
             for p in ex_pos:
                 if isinstance(p, dict) and "platform" not in p:
@@ -852,9 +852,13 @@ class MasterOrchestrator:
                 merged_positions.append(p)
         base_status["open_positions"] = merged_positions
 
+        bn_data = exchanges_data.get("binance", {})
+        if bn_data.get("net_equity", 0) > 0:
+            base_status["equity"] = round(bn_data["net_equity"], 2)
+
         base_status["exchanges"] = exchanges_data
         base_status["debug_msg"] = str(getattr(self, "_last_ex_error", "OK"))
-        base_status["exchange"] = exchanges_data["delta"]
+        base_status["exchange"] = bn_data
         if not custom_key and not custom_secret:
             self._live_status_cache = base_status
             self._live_status_cache_ts = _time.time()
