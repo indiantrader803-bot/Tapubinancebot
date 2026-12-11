@@ -323,7 +323,7 @@ async def logout():
     return response
 
 
-@app.get("/", response_class=HTMLResponse)
+@app.api_route("/", methods=["GET", "HEAD"], response_class=HTMLResponse)
 async def dashboard(request: Request):
     token = request.cookies.get("session_token")
     current_user = verify_session_token(token) if token else "superadmin"
