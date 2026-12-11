@@ -303,6 +303,12 @@ class BinanceAdapter(ExchangeAdapter):
                             "unrealized_pnl": round(pnl, 4),
                             "leverage": lev
                         })
+                self._last_positions = parsed
+                return parsed
+            log.warning("Binance get_open_positions HTTP %s: %s", resp.status_code, resp.text[:200])
+        except Exception as e:
+            log.warning("Binance get_open_positions error: %s", e)
+        return getattr(self, "_last_positions", [])
                 return parsed
         except Exception as e:
             log.error("Binance get_open_positions error: %s", e)
