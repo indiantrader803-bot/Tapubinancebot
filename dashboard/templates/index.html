@@ -2262,7 +2262,7 @@ async function fetchLiveStatus() {
 
     const positions = (ex && ex.open_positions && ex.open_positions.length > 0) 
       ? ex.open_positions 
-      : ((currentSelectedExchange === 'delta' && data.open_positions && data.open_positions.length > 0) 
+      : ((data.open_positions && data.open_positions.length > 0) 
           ? data.open_positions 
           : []);
     const skippedCount = (data.agent_stats && data.agent_stats.filter_killed_count) || 0;
