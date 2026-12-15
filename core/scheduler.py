@@ -46,7 +46,12 @@ class TradingScheduler:
         if now_ist.weekday() >= 5:
             return False, "Paused – Weekend (Saturday & Sunday: no trading)"
 
-        return True, "All Sessions Active (Asia / London / New York · Mon–Fri)"
+        now_utc = datetime.now(ZoneInfo("UTC"))
+        utc_minutes = now_utc.hour * 60 + now_utc.minute
+        if 13 * 60 + 30 <= utc_minutes < 20 * 60:
+            return True, "New York Session Active (13:30–20:00 UTC · 19:00–01:30 IST)"
+
+        return False, "Paused – Outside New York Session (Active 13:30–20:00 UTC / 19:00–01:30 IST)"
 
     def get_status(self) -> dict:
         now = self.now()
