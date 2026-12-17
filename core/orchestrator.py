@@ -412,7 +412,7 @@ class MasterOrchestrator:
                     contract_val = 1.0
 
             notional_per_contract = entry_price * contract_val
-            leverage = 5.0 if platform_name == "delta" else 10.0
+            leverage = 5.0
             if notional_per_contract > 0:
                 raw_size = (allocated_capital * leverage) / notional_per_contract
                 if platform_name == "delta":
